@@ -8,9 +8,7 @@ Draft PR against `main`. Do not merge until Stabschef review and the project own
 - Pre-existing audit findings on `main` were cleared with overrides whose patched versions were at least 4 days old. `pnpm audit --audit-level=moderate`: 0 vulnerabilities.
 - Local tools: `rg` for Vitest references; Graphify has no index for this repository, so structure checks used `rg` and file reads. Cloud Agent ran the migration in this VM.
 - Local checks on Node 26.13.1 and pnpm 10.34.9: typecheck, lint, 147 tests, build, `verify-build`, audit all green.
-- Commit hashes: migration `1d79377e5d1e331266deb7ebf0809fa111ed5061`, audit overrides `7de70ac85904f5e031b22e136ded191ad7750322`. Documentation lands in the following commit on this branch.
-
-## Nachtrag 27.11.2026: Umstellung auf Node 26
+- Commit hashes: migration `1d79377e5d1e331266deb7ebf0809fa111ed5061`, audit overrides `7de70ac85904f5e031b22e136ded191ad7750322`, documentation `6b5b5a94ea042c3d9cc04c711524653f118f05f8`.
 
 ## Nachtrag 27.11.2026: Umstellung auf Node 26
 Branch `chore/node-26` (PR, Basis main 1903b20ab1df212601dc1be36784648510ee98b2, nicht mergen bis Stabschef-Ok). Kein App-Code, kein Versionsbump (1.2.13 bleibt).
