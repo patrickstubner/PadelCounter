@@ -22,6 +22,7 @@ src/components: CourtHeader · TeamPanel · TeamName · SetScore · SplitFlap ·
 | `src/components/` | Darstellung |
 | `src/registerServiceWorker.ts`, `src/wakeLock.ts`, `src/installOffer.ts`, `src/url.ts`, `src/archiveNav.ts` | Browser-Anbindung |
 | `scripts/verify-build.mjs` | Prüft `dist/` (Service Worker, Icons, CSP) |
+| `rstest.config.ts` | Test runner (`@rstest/core`). Default environment is Node; `src/historyDelete.e2e.test.tsx` uses happy-dom. |
 | `public/` | Manifest, Icons, NOTICE |
 
 ## Datenfluss

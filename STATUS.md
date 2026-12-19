@@ -1,4 +1,16 @@
-# STATUS.md – Stand 27.11.2026, Branch `chore/node-26`, Basis main 1903b20ab1df212601dc1be36784648510ee98b2
+# STATUS.md – Stand 2026-12-19, Branch `cursor/migrate-rstest-core-8781`, Basis main 228a13caefd37a6353742f708f3bd212bb7d29fb
+
+## Addendum 2026-12-19: Migrate Vitest to Rstest
+Draft PR against `main`. Do not merge until Stabschef review and the project owner's explicit yes. No application runtime code, no version bump (1.2.13 stays).
+- Replaced `vitest` 5.1.1 with `@rstest/core` 0.12.6. Added `rstest.config.ts`, removed `vitest.config.ts`. Test imports use `@rstest/core`; `vi` stubs use `rs`. Default test environment remains Node; the history-delete e2e file uses happy-dom 21.0.4 via `@rstest-environment`.
+- `@rstest/core` 0.12.6 peer range for happy-dom is `^20.8.3`; `pnpm.peerDependencyRules.allowedVersions` keeps 21.0.4.
+- `vite` and `vitest` are absent from `package.json` and `pnpm-lock.yaml`.
+- Pre-existing audit findings on `main` were cleared with overrides whose patched versions were at least 4 days old. `pnpm audit --audit-level=moderate`: 0 vulnerabilities.
+- Local tools: `rg` for Vitest references; Graphify has no index for this repository, so structure checks used `rg` and file reads. Cloud Agent ran the migration in this VM.
+- Local checks on Node 26.13.1 and pnpm 10.34.9: typecheck, lint, 147 tests, build, `verify-build`, audit all green.
+- Commit hashes: migration `1d79377e5d1e331266deb7ebf0809fa111ed5061`, audit overrides `7de70ac85904f5e031b22e136ded191ad7750322`. Documentation lands in the following commit on this branch.
+
+## Nachtrag 27.11.2026: Umstellung auf Node 26
 
 ## Nachtrag 27.11.2026: Umstellung auf Node 26
 Branch `chore/node-26` (PR, Basis main 1903b20ab1df212601dc1be36784648510ee98b2, nicht mergen bis Stabschef-Ok). Kein App-Code, kein Versionsbump (1.2.13 bleibt).
@@ -40,7 +52,7 @@ Branch `chore/cloud-agent-setup` (Draft-PR, nicht mergen bis Stabschef und Proje
 - Abschnitt «Cursor Cloud specific instructions» in AGENTS.md ergänzt.
 
 ## Aktuelles Ziel
-Pflege: Abhängigkeiten aktuell halten. Node-26-Umstellung liegt in `chore/node-26` (ersetzt #28) und wartet auf Stabschef-Ok.
+Migrate tests from Vitest to `@rstest/core` and keep `pnpm audit` green. This draft PR waits for Stabschef review and the project owner's yes.
 
 ## Erledigt
 - 1.2.13 live (Changelog 27.10.2026).
@@ -59,9 +71,8 @@ Pflege: Abhängigkeiten aktuell halten. Node-26-Umstellung liegt in `chore/node-
 ## Offen / Entscheide nötig (wer?)
 - keine
 
-## Offene PRs (27.11.2026)
-- dieser PR: `chore/node-26` (Node 26 in CI/`engines`, `@types/node` 26.6.6; ersetzt #28, #28 bleibt offen bis nach dem Merge).
-- #28 @types/node 22 → 26 (Dependabot) – wird durch `chore/node-26` ersetzt, noch nicht schliessen.
+## Offene PRs (2026-12-19)
+- this PR: `cursor/migrate-rstest-core-8781` (Vitest → `@rstest/core` 0.12.6, audit overrides). Draft, do not merge.
 
 ## Bekannte Probleme / Risiken
 - Kein Ruleset auf `main` (keine Pflicht-Checks).

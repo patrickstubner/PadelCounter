@@ -33,7 +33,7 @@ Es gibt keine Formulare mit Server-Ziel, keine Abfrage von `location.search` ode
 | F-11 | `glob@11.1.0` | Niedrig | Akzeptiert | Transitive Dev-Abhängigkeit von `workbox-build@7.4.1`, vom Maintainer als veraltet markiert. `npm audit` meldet dafür keine Schwachstelle. Das Paket läuft nur beim Build und landet nicht im Browser-Bundle. Ein Override auf glob 13 würde den Build von Workbox riskieren, ohne die ausgelieferte App zu ändern. |
 | F-12 | Fehlermeldungen | Info | Umgesetzt | Speicherfehler und Wake-Lock-Fehler werden geschluckt oder als allgemeiner Satz angezeigt. Die Fehlergrenze zeigt keinen Stack und keine Exception-Message. Ungültiger Speicherinhalt wird nicht in die Konsole geschrieben. |
 | F-13 | Service Worker | Info | Umgesetzt | Workbox-Runtime ist inline (`inlineWorkboxRuntime: true`). Der Willkommenskommentar mit `goo.gl`-Links wird entfernt. `verify-build` verbietet bekannte CDNs in `dist/`. |
-| F-14 | Supply Chain der App | Info | Gering | Produktionsabhängigkeiten sind `react`, `react-dom` und `lottie-web` 5.13.0. Eingebunden wird nur `build/player/lottie_light.js` (SVG, ohne Expression-Laufzeit). Ein Test prüft, dass diese Datei kein `eval(`, kein `new Function` und kein `WebAssembly` enthält. Der Player und die Pokal-JSON liegen im Bundle und im Service-Worker-Precache, nicht auf einem CDN. Vitest ist kein Bundler. |
+| F-14 | Supply Chain der App | Info | Gering | Produktionsabhängigkeiten sind `react`, `react-dom` und `lottie-web` 5.13.0. Eingebunden wird nur `build/player/lottie_light.js` (SVG, ohne Expression-Laufzeit). Ein Test prüft, dass diese Datei kein `eval(`, kein `new Function` und kein `WebAssembly` enthält. Der Player und die Pokal-JSON liegen im Bundle und im Service-Worker-Precache, nicht auf einem CDN. Rstest is the test runner and is not the app bundler. |
 | F-15 | Texte mit URLs im Bundle | Info | Akzeptiert | Der React-Produktionsbuild enthält `https://react.dev/errors/…` nur als Text in Minified-Error-Meldungen. Die App ruft die Adresse nicht auf; `connect-src 'self'` würde einen Abruf blockieren. `xmlns="http://www.w3.org/2000/svg"` ist ein XML-Namensraum, kein Request. Der Workbox-Hinweis `bit.ly` wird beim Build aus `sw.js` entfernt. |
 | F-16 | Aufschlag | Info | Behoben | `serve` ist `null` oder `{ team: a\|b, player: 1\|2 }`. Freitext gibt es dort nicht. Ein halbes Paar (Team ohne Spieler) wird weder angewendet noch geladen. Die Ziffer am Ball setzt React als Text. Die Folge hängt vom Team ab, das zuerst aufschlägt. |
 | F-17 | Ereignisprotokoll und Rückgängig | Info | Behoben | Es werden nur bekannte Ereignistypen mit geprüften Feldern gespeichert. «Rückgängig» entfernt das letzte gespeicherte Ereignis und spielt die Liste neu ab; es gibt keinen Index und keinen Typ aus der Oberfläche, der Code ausführt. Die Verlaufsliste rendert feste Sätze und den bereits geprüften Teamnamen als Text. Die Liste ist auf 500 Ereignisse und 96000 Zeichen begrenzt. |
@@ -92,7 +92,7 @@ Direkt, exakt, Stand 2026-10-13:
 | typescript | 6.0.3 | Typprüfung (6.0.x liegt im Peer-Bereich von typescript-eslint; TypeScript 7 noch nicht) |
 | @rsbuild/core | 2.2.13 | Bundler |
 | @rsbuild/plugin-react | 2.1.1 | React-Plugin |
-| vitest | 5.0.4 | Tests |
+| @rstest/core | 0.12.6 | Tests (dev only) |
 | workbox-build | 7.4.1 | Service Worker, nur Build |
 | eslint | 10.12.0 | Lint |
 | typescript-eslint | 8.71.2 | Lint |
@@ -168,3 +168,40 @@ LTS-Beleg: Node 26 («Lithium») ist Active LTS laut [nodejs/Release `schedule.j
 Lokal mit Node 26.13.1: Lint, Typecheck, 147 Tests, Build, `verify-build` und Audit sind grün. `pnpm audit --audit-level=moderate`: 0 Schwachstellen (kritisch/hoch/mittel/niedrig). Die App bleibt eine statische PWA; Node läuft nur in CI und beim lokalen Build, nicht bei den Nutzern.
 
 Keine kritischen, hohen oder mittleren offenen Befunde. Restrisiko (niedrig, Info): typische Tooling-Unterschiede zwischen Node 22 und 26 können in einer fremden Umgebung auftreten; die CI auf diesem Branch muss das bestätigen. Nach Ablauf der 4-Tage-Frist kann `@types/node` auf 26.6.11 nachgezogen werden.
+
+## Addendum 2026-12-19: Migrate tests to Rstest and clear audit findings
+
+Reviewed on branch `cursor/migrate-rstest-core-8781`, base `main` `228a13caefd37a6353742f708f3bd212bb7d29fb`. No application runtime code changed, no version bump (1.2.13 stays), no new production packages, no secrets.
+
+### Migration
+- Replaced `vitest` 5.1.1 with `@rstest/core` 0.12.6 (published 2026-11-03). `vitest.config.ts` became `rstest.config.ts`. Test imports now come from `@rstest/core`; `vi.*` became `rs.*`. The happy-dom file comment is `@rstest-environment happy-dom`.
+- `happy-dom` stays at 21.0.4. `@rstest/core` 0.12.6 declares optional peer `happy-dom@^20.8.3`, so `pnpm.peerDependencyRules.allowedVersions` allows `@rstest/core>happy-dom` 21.0.4.
+- `vite` and `vitest` are absent from `package.json` and `pnpm-lock.yaml` (0 matches). Removing Vitest also dropped the transitive `vite` 8.3.4 advisory GHSA-p4f5-76q4-ffq7 (critical) that was present on `main`.
+- CI still runs `pnpm test`; the script now invokes `rstest`. Workflow permissions and pinned Action SHAs are unchanged.
+
+### Audit
+`pnpm audit` on `main` at review time reported 11 findings (2 critical, 3 high, 5 moderate, 1 low). After this branch, `pnpm audit --audit-level=moderate` reports 0 vulnerabilities.
+
+Pre-existing findings whose patched versions were at least 4 days old were raised with pnpm overrides (no major jumps):
+
+| Package | From | To | Advisory |
+| --- | --- | --- | --- |
+| glob (override, workbox-build, build only) | 14.0.2 | 14.0.9 | GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g |
+| cross-spawn (eslint, lint only) | 7.0.6 | 7.1.2 | GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f |
+| ws (happy-dom, test only) | 8.22.0 | 8.23.2 | GHSA-37g9-w4hg-h9qr |
+| terser (workbox-build, build only) | 5.51.2 | 5.51.4 | GHSA-6jpm-p5cq-9q44 |
+| semver 7 (typescript-eslint, lint only) | 7.8.5 | 7.8.6 | GHSA-rfgr-cjwv-66j6 |
+| semver 6 (@babel/core, lint only) | 6.3.1 | 6.3.2 | GHSA-rfgr-cjwv-66j6 |
+| minimatch 11 (eslint / glob, lint and build) | 11.0.9 | 11.0.13 | GHSA-3924-r96c-gp9w |
+
+`minimumReleaseAge: 5760` stayed in place. No `minimumReleaseAgeExclude`. Every added lockfile package is older than 4 days (`npm view <pkg>@<ver> time --json`). Newer candidates left out because they were younger than 4 days: `ws` 8.23.3+, `minimatch` 11.0.14+, `glob` 15.0.6+.
+
+### Security review of this change
+- Input validation and injection: application runtime code is unchanged. Tests still render React text and still forbid HTML injection sinks.
+- Secrets: none added. Lockfile and manifests contain package names and versions only.
+- Permissions: GitHub Actions permissions unchanged. Rstest and happy-dom run only in CI and local test jobs, not in the shipped PWA.
+- Dependencies: `@rstest/core` 0.12.6 is a direct devDependency. Direct production dependencies (`react`, `react-dom`, `lottie-web`) are unchanged.
+- Error messages: unchanged.
+- New attack surface: none in the shipped app. Residual risk (low): Rstest is a 0.x test runner; a future major may change config or mock APIs.
+
+Local checks on Node 26.13.1: typecheck, lint, 147 tests, build, `verify-build`, and audit all passed. No critical, high, or moderate findings remain open.
