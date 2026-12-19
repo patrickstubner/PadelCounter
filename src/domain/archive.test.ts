@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from '@rstest/core';
 import { appendEvent, createLog, replay } from './log';
 import { loadLog, saveLog, serializeLog } from './persistence';
 import {
