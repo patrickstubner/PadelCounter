@@ -50,7 +50,7 @@ Der Spielstand liegt unter dem Schlüssel `padel-counter.v1` in `localStorage`. 
 
 ## Build
 
-Rsbuild erzeugt die statische App. Vitest führt die Tests aus und ist nicht der Bundler der App. Der Service Worker wird beim Produktionsbuild mit Workbox lokal erzeugt, ohne CDN.
+Rsbuild erzeugt die statische App. Rstest (`@rstest/core`) führt die Tests aus und ist nicht der Bundler der App. Der Service Worker wird beim Produktionsbuild mit Workbox lokal erzeugt, ohne CDN.
 
 ## Mit Agents arbeiten (Cursor, Google Antigravity)
 

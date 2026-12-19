@@ -3,7 +3,7 @@
 ## Projekt
 - Zweck: Games-Zähler für Padel als installierbare Offline-PWA. Läuft vollständig im Browser, ohne Konto und ohne Server. Oberfläche Englisch.
 - Nachfolger: PadelCounterV2 (eigenes Repo). Ob hier noch Funktionen dazukommen, ist offen.
-- Stack: React 19, TypeScript, Rsbuild, Workbox (`workbox-build`), lottie-web (Siegerfeier). Tests: Vitest (happy-dom), fast-check. ESLint.
+- Stack: React 19, TypeScript, Rsbuild, Workbox (`workbox-build`), lottie-web (Siegerfeier). Tests: Rstest (`@rstest/core`, happy-dom), fast-check. ESLint.
 - Node 26 (`engines: >=26`, CI mit Node 26).
 - Architektur: ARCHITECTURE.md. Stand: STATUS.md. Sicherheit: docs/SECURITY.md.
 
