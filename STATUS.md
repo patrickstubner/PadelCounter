@@ -10,6 +10,15 @@ Draft PR against `main`. Do not merge until Stabschef review and the project own
 - Local checks on Node 26.13.1 and pnpm 10.34.9: typecheck, lint, 147 tests, build, `verify-build`, audit all green.
 - Commit hashes: migration `1d79377e5d1e331266deb7ebf0809fa111ed5061`, audit overrides `7de70ac85904f5e031b22e136ded191ad7750322`, documentation `6b5b5a94ea042c3d9cc04c711524653f118f05f8`.
 
+## Addendum 1 January 2027: dependency security fixes
+
+Branch `fix/dependency-security-audit`, based on main `7446c5388e5ce017c2b9864ed1f99dd8182ba949`. Separate from the prompt cache documentation PR #57.
+
+- Done: updated transitive dependencies to clear the dependency audit. Details: [docs/SECURITY.md](docs/SECURITY.md). No application code change and no app version bump.
+- Checks: frozen-lockfile install, lint, typecheck, tests (147/147 in 23 files), build, and build verification passed. Local checks ran on Node 24; this repository and its CI specify Node 26. `pnpm audit --audit-level=moderate`: no known vulnerabilities.
+- Open: CI and independent review by Stabschef; merge only the exact approved head. The project owner must also approve the major `glob` update before merging.
+- Tools: Git, GitHub CLI (`gh`), ripgrep, pnpm, Python, and gitleaks locally; no cloud agent. Ripgrep located override references, and pnpm updated the lockfile and produced the audit results.
+
 ## Nachtrag 27.11.2026: Umstellung auf Node 26
 Branch `chore/node-26` (PR, Basis main 1903b20ab1df212601dc1be36784648510ee98b2, nicht mergen bis Stabschef-Ok). Kein App-Code, kein Versionsbump (1.2.13 bleibt).
 - Node in CI und `engines` von 22 auf 26 gehoben. `@types/node` 22.20.5 → 26.6.6 (nimmt Dependabot-PR #28 auf; neuere 26.6.7–26.6.11 sind jünger als 4 Tage und bleiben deshalb aussen vor).
