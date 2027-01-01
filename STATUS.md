@@ -1,5 +1,11 @@
 # STATUS.md – Stand 2026-12-19, Branch `cursor/migrate-rstest-core-8781`, Basis main 228a13caefd37a6353742f708f3bd212bb7d29fb
 
+## Addendum 1 January 2027: prompt cache stability
+Branch `docs/prompt-cache-stability`, based on main `7446c5388e5ce017c2b9864ed1f99dd8182ba949`. Documentation only.
+- Done: added the "Prompt cache stability (token saving)" section to `AGENTS.md`.
+- Open: CI and independent review by Stabschef; merge only the exact approved head.
+- Tools: Git, GitHub CLI (`gh`), ripgrep and gitleaks locally; no cloud agent.
+
 ## Addendum 2026-12-19: Migrate Vitest to Rstest
 Draft PR against `main`. Do not merge until Stabschef review and the project owner's explicit yes. No application runtime code, no version bump (1.2.13 stays).
 - Replaced `vitest` 5.1.1 with `@rstest/core` 0.12.6. Added `rstest.config.ts`, removed `vitest.config.ts`. Test imports use `@rstest/core`; `vi` stubs use `rs`. Default test environment remains Node; the history-delete e2e file uses happy-dom 21.0.4 via `@rstest-environment`.
